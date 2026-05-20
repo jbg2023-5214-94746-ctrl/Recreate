@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* ===========================
+   Global Reset & Typography
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===========================
+   Login Page Background
+   =========================== */
+body.login-page {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 100vh !important;
+    background: url('../images/gymnasium-bg.jpg') center/cover no-repeat fixed !important;
+    position: relative !important;
+}
+
+body.login-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/gymnasium-bg.jpg') center/cover no-repeat;
+    filter: blur(8px) brightness(0.7);
+    z-index: -1;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.container {
+    margin: 0 15px;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background: rgb(226, 224, 221);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgb(29, 29, 29);
+}
+
+.form-box input {
+    width: 100%;
+    padding: 12px;
+    background: rgb(255, 255, 255);
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: rgb(29, 29, 29);
+    margin-bottom: 20px;
+}
+
+.form-box button[name="login"] {
+    width: 100%;
+    padding: 12px;
+    background: rgb(125, 209, 235);
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: aliceblue;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: 0.5s;
+}
+
+/* ===========================
+   Calendar Overrides
+   =========================== */
+.fc-event {
+    cursor: pointer;
+}
+
+.fc-daygrid-day-number {
+    color: inherit;
+}
+
+/* ===========================
+   Status Badges
+   =========================== */
+.status-pending { background-color: #fef3c7; color: #d97706; }
+.status-approved { background-color: #d1fae5; color: #059669; }
+.status-changes_requested { background-color: #ede9fe; color: #7c3aed; }
+.status-request_for_change { background-color: #dbeafe; color: #2563eb; }
+.status-cancelled { background-color: #fee2e2; color: #dc2626; }
+.status-postponed { background-color: #f3f4f6; color: #6b7280; }
+.status-completed { background-color: #d1fae5; color: #059669; }
+
+/* ===========================
+   Notification Dot (cbo-events)
+   =========================== */
+.notification-dot {
+    position: relative;
+}
+.notification-dot::after {
+    content: "!";
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: #ef4444;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===========================
+   Event Card Hover (cbo-events)
+   =========================== */
+.event-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ===========================
+   Modal Transitions
+   =========================== */
+.modal {
+    transition: all 0.3s ease;
+}
+
+/* ===========================
+   Scrollbar Styling
+   =========================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
